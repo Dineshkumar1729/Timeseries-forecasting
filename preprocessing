@@ -1,0 +1,20 @@
+scaler = MinMaxScaler()
+scaled = scaler.fit_transform(df)
+scaled_df = pd.DataFrame(scaled, columns=df.columns)
+
+seq_len = 50
+forecast_horizon = 10
+
+def create_sequences(data, seq_len, horizon):
+    X, y = [], []
+    for i in range(len(data) - seq_len - horizon):
+        X.append(data[i:i+seq_len])
+        y.append(data[i+seq_len:i+seq_len+horizon, 0])
+    return np.array(X), np.array(y)
+
+X, y = create_sequences(scaled, seq_len, forecast_horizon)
+
+X_train = X[:1200]
+y_train = y[:1200]
+X_test = X[1200:]
+y_test = y[1200:]
